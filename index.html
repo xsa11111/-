@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="阅见小说 - 免费在线阅读，书库资源丰富，支持字体调节与夜间模式">
+  <title>阅见小说 · 免费阅读</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 应用主容器 ============ -->
+<div id="app">
+
+  <!-- 顶部状态栏占位（全面屏适配由 CSS 处理） -->
+
+  <!-- ===== 页面容器：书城 ===== -->
+  <section class="page active" id="page-home">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo">阅</span>
+        <div class="brand-text">
+          <strong>阅见小说</strong>
+          <span>好书随身带 · 免费读不完</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-search-home" aria-label="搜索">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99a1.5 1.5 0 0 0 2.12-2.12l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      </button>
+    </header>
+
+    <div class="scroll-area">
+      <!-- 搜索框 -->
+      <div class="search-bar" id="search-bar-home">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99a1.5 1.5 0 0 0 2.12-2.12l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        <span>搜索书名、作者、分类</span>
+      </div>
+
+      <!-- 轮播 Banner -->
+      <div class="banner" id="banner">
+        <div class="banner-track" id="banner-track"></div>
+        <div class="banner-dots" id="banner-dots"></div>
+      </div>
+
+      <!-- 快捷分类 -->
+      <div class="section">
+        <div class="section-title">
+          <h2>分类速览</h2>
+          <span class="section-sub">找到你的心头好</span>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+
+      <!-- 排行榜 -->
+      <div class="section">
+        <div class="section-title">
+          <h2>热门榜单</h2>
+          <button class="more-btn" id="btn-more-rank">查看更多 ›</button>
+        </div>
+        <div class="rank-tabs" id="rank-tabs">
+          <button class="active" data-tab="hot">热读榜</button>
+          <button data-tab="new">新书榜</button>
+          <button data-tab="score">口碑榜</button>
+        </div>
+        <div class="rank-list" id="rank-list"></div>
+      </div>
+
+      <!-- 每日推荐 -->
+      <div class="section">
+        <div class="section-title">
+          <h2>为你推荐</h2>
+          <span class="section-sub">根据喜好精心挑选</span>
+        </div>
+        <div class="book-grid" id="recommend-grid"></div>
+      </div>
+
+      <div class="footer-note">— 好书如故人，日日不相逢 —</div>
+    </div>
+  </section>
+
+  <!-- ===== 页面容器：书架 ===== -->
+  <section class="page" id="page-shelf">
+    <header class="app-header">
+      <h1 class="page-title">我的书架</h1>
+      <button class="icon-btn" id="btn-shelf-manage" aria-label="管理">
+        <svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zm3.5-7.5 7.5-7.5 3.5 3.5-7.5 7.5H6.5V9.5zm7.5-3.5 3.5 3.5 2-2-3.5-3.5-2 2zM3 11v2h10v-2H3zm0 6h6v-2H3v2z"/></svg>
+      </button>
+    </header>
+    <div class="scroll-area">
+      <div class="shelf-summary" id="shelf-summary"></div>
+      <div class="shelf-list" id="shelf-list"></div>
+      <div class="empty-state" id="shelf-empty" hidden>
+        <div class="empty-icon">📚</div>
+        <p>书架空空如也</p>
+        <span>去书城挑几本喜欢的书吧</span>
+        <button class="primary-btn" id="btn-go-home">去书城逛逛</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页面容器：分类 ===== -->
+  <section class="page" id="page-categories">
+    <header class="app-header">
+      <h1 class="page-title">分类</h1>
+    </header>
+    <div class="scroll-area">
+      <div class="category-list" id="category-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== 页面容器：我的 ===== -->
+  <section class="page" id="page-profile">
+    <header class="app-header">
+      <h1 class="page-title">我的</h1>
+    </header>
+    <div class="scroll-area">
+      <div class="profile-card">
+        <div class="avatar">阅</div>
+        <div class="profile-info">
+          <strong>爱读书的你</strong>
+          <span>已坚持阅读 <b id="profile-days">0</b> 天</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item"><strong id="stat-books">0</strong><span>书架藏书</span></div>
+        <div class="stat-item"><strong id="stat-read">0</strong><span>已读章节</span></div>
+        <div class="stat-item"><strong id="stat-time">0h</strong><span>阅读时长</span></div>
+      </div>
+      <div class="settings-card">
+        <h3>阅读偏好</h3>
+        <button class="setting-row" id="btn-setting-font">
+          <span class="setting-icon">Aa</span>
+          <span class="setting-label">字体与排版</span>
+          <span class="setting-value" id="profile-font-value">标准</span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="setting-row" id="btn-setting-theme">
+          <span class="setting-icon">🎨</span>
+          <span class="setting-label">阅读背景</span>
+          <span class="setting-value" id="profile-theme-value">米黄</span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="setting-row" id="btn-clear-data">
+          <span class="setting-icon">🗑️</span>
+          <span class="setting-label">清空阅读记录</span>
+          <span class="chevron">›</span>
+        </button>
+      </div>
+      <div class="about-card">
+        <strong>阅见小说 v1.0.0</strong>
+        <p>免费在线阅读 · 资源丰富 · 完全免费</p>
+        <p class="about-tip">所有数据仅存储在本地浏览器，保护你的隐私</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 书籍详情页 ===== -->
+  <section class="page detail-page" id="page-detail">
+    <header class="detail-header">
+      <button class="back-btn" id="btn-detail-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <span class="detail-header-title">书籍详情</span>
+      <button class="icon-btn" id="btn-detail-search" aria-label="搜索">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99a1.5 1.5 0 0 0 2.12-2.12l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      </button>
+    </header>
+    <div class="scroll-area" id="detail-scroll"></div>
+  </section>
+
+  <!-- ===== 分类结果页 ===== -->
+  <section class="page list-page" id="page-list">
+    <header class="detail-header">
+      <button class="back-btn" id="btn-list-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <span class="detail-header-title" id="list-title">分类</span>
+      <span style="width:40px"></span>
+    </header>
+    <div class="scroll-area">
+      <div class="list-sort" id="list-sort">
+        <button class="active" data-sort="hot">热门</button>
+        <button data-sort="score">评分</button>
+        <button data-sort="new">书名</button>
+      </div>
+      <div class="book-list" id="book-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== 搜索页 ===== -->
+  <section class="page" id="page-search">
+    <header class="search-header">
+      <button class="back-btn" id="btn-search-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99a1.5 1.5 0 0 0 2.12-2.12l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        <input type="text" id="search-input" placeholder="搜索书名、作者" autocomplete="off">
+        <button id="btn-clear-search" class="clear-input" hidden>×</button>
+      </div>
+    </header>
+    <div class="scroll-area">
+      <div id="search-hot" class="search-hot">
+        <h3>热门搜索</h3>
+        <div class="hot-tags" id="hot-tags"></div>
+      </div>
+      <div id="search-results"></div>
+      <div class="empty-state" id="search-empty" hidden>
+        <div class="empty-icon">🔍</div>
+        <p>没有找到相关书籍</p>
+        <span>换个关键词试试吧</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 阅读器 ===== -->
+  <section class="page reader-page" id="page-reader">
+    <div class="reader-content" id="reader-content"></div>
+    <div class="reader-topbar" id="reader-topbar">
+      <button class="reader-back" id="btn-reader-back" aria-label="返回">
+        <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <div class="reader-book-title" id="reader-book-title"></div>
+      <button class="reader-catalog-btn" id="btn-reader-catalog" aria-label="目录">
+        <svg viewBox="0 0 24 24"><path d="M4 6h12v2H4V6zm0 5h12v2H4v-2zm0 5h8v2H4v-2zm14-11v10.5a2.5 2.5 0 0 1-2 2.45V19l3-2 3 2v-2.05a2.5 2.5 0 0 1-2-2.45V5h-4z"/></svg>
+      </button>
+    </div>
+    <div class="reader-bottombar" id="reader-bottombar">
+      <button id="btn-reader-prev">‹ 上一章</button>
+      <button id="btn-reader-chapter">目录</button>
+      <div class="reader-progress" id="reader-progress">0%</div>
+      <button id="btn-reader-next">下一章 ›</button>
+    </div>
+    <div class="reader-tapzone" id="reader-tap-left"></div>
+    <div class="reader-tapzone" id="reader-tap-center"></div>
+    <div class="reader-tapzone" id="reader-tap-right"></div>
+
+    <!-- 阅读设置面板 -->
+    <div class="reader-panel" id="reader-panel" hidden>
+      <div class="panel-header">
+        <h3>阅读设置</h3>
+        <button id="btn-close-panel">×</button>
+      </div>
+      <div class="panel-body">
+        <div class="setting-group">
+          <label>字号 <span id="fontsize-val">20px</span></label>
+          <div class="stepper">
+            <button id="font-minus">A-</button>
+            <input type="range" id="fontsize-range" min="14" max="34" value="20">
+            <button id="font-plus">A+</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>行间距 <span id="lineheight-val">1.8</span></label>
+          <div class="stepper">
+            <button id="lh-minus">－</button>
+            <input type="range" id="lineheight-range" min="12" max="30" value="18">
+            <button id="lh-plus">＋</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>页边距 <span id="padding-val">标准</span></label>
+          <div class="seg" id="padding-seg">
+            <button data-val="small">紧凑</button>
+            <button data-val="medium" class="active">标准</button>
+            <button data-val="large">宽松</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>字体</label>
+          <div class="seg" id="fontfamily-seg">
+            <button data-val="serif" class="active">宋体</button>
+            <button data-val="sans">黑体</button>
+            <button data-val="kai">楷体</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>主题背景</label>
+          <div class="theme-options" id="theme-options">
+            <button class="theme-option active" data-theme="paper" style="background:#f5efdc;color:#5b4b33">米黄</button>
+            <button class="theme-option" data-theme="white" style="background:#ffffff;color:#333;border:1px solid #e0e0e0">纯白</button>
+            <button class="theme-option" data-theme="green" style="background:#dcead9;color:#2f4f2f">护眼</button>
+            <button class="theme-option" data-theme="dark" style="background:#2b2b2b;color:#ddd;border:1px solid #444">夜间</button>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="primary-btn" id="btn-panel-done">完成</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 目录面板 -->
+    <div class="catalog-panel" id="catalog-panel" hidden>
+      <div class="panel-header">
+        <h3>目录 · <span id="catalog-count">0</span> 章</h3>
+        <button id="btn-close-catalog">×</button>
+      </div>
+      <div class="catalog-list" id="catalog-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== 底部导航 ===== -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-page="home">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+      <span>书城</span>
+    </button>
+    <button class="tab" data-page="shelf">
+      <svg viewBox="0 0 24 24"><path d="M4 4h4v16H4V4zm6 0h4v16h-4V4zm6.5.5 3.5.9-4 15.1-3.5-.9 4-15.1z"/></svg>
+      <span>书架</span>
+    </button>
+    <button class="tab" data-page="categories">
+      <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+      <span>分类</span>
+    </button>
+    <button class="tab" data-page="profile">
+      <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <!-- Toast 提示 -->
+  <div class="toast" id="toast"></div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/reader.js"></script>
+<script>
+  // 注册 Service Worker（离线可用 / 可添加到主屏幕）
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
