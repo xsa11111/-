@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+*.log
+
+# 临时验证文件
+_verify_*.html
+
+# 系统文件
+.DS_Store
+Thumbs.db

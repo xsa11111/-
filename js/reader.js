@@ -15,6 +15,8 @@
   let chromeVisible = false;
   let chromeTimer = null;
   let readStartAt = 0;
+  let onlineLoading = false;   // 在线章节加载中
+  let returnPage = 'detail';   // 关闭阅读器后返回的页面
 
   /* ---------- 主题定义 ---------- */
   const THEMES = {
@@ -73,7 +75,12 @@
   /* ---------- 渲染章节 ---------- */
   function renderChapter(scrollTop) {
     if (!book) return;
+    if (book.online) { renderOnlineChapter(scrollTop); return; }
     const ch = getChapter(book, chapter);
+    paintChapter(ch, scrollTop);
+  }
+
+  function paintChapter(ch, scrollTop) {
     const t = THEMES[settings.theme];
     $('#reader-book-title').textContent = `${book.title} · ${ch.title}`;
     const paras = ch.paragraphs.map(p => `<p>${p}</p>`).join('');
@@ -100,6 +107,42 @@
     hideChrome();
   }
 
+  /* ---------- 在线章节（维基文库）异步渲染 ---------- */
+  async function renderOnlineChapter(scrollTop) {
+    if (onlineLoading) return;
+    onlineLoading = true;
+    const t = THEMES[settings.theme];
+    $('#reader-book-title').textContent = book.title + ' · 加载中…';
+    $('#reader-content').innerHTML = `
+      <div class="chapter-head"><h1>${book.chapters[chapter] ? book.chapters[chapter].title : '加载中'}</h1>
+      <div class="chapter-sub">${book.title}　/　${book.author}</div></div>
+      <div class="chapter-body" style="text-align:center;opacity:.6;padding:40px 0">
+        <div class="loading-spinner"></div><p style="text-indent:0;margin-top:16px">正在从维基文库获取正文…</p>
+      </div>`;
+    applySettings();
+    try {
+      const ch = await WebNovel.loadChapter(book, chapter);
+      if (book.online && chapter >= 0) paintChapter(ch, scrollTop);
+    } catch (e) {
+      $('#reader-content').innerHTML = `
+        <div class="chapter-head"><h1>加载失败</h1></div>
+        <div class="chapter-body" style="text-align:center;opacity:.7;padding:40px 0">
+          <p style="text-indent:0">网络连接失败，请检查网络后重试。</p>
+          <p style="text-indent:0;font-size:.85em">${(e && e.message || '').replace(/[<>&]/g, '')}</p>
+          <button id="btn-retry-chapter" style="border:1px solid currentColor;border-radius:18px;padding:8px 20px;margin-top:16px">重新加载</button>
+        </div>`;
+      $('#btn-retry-chapter').addEventListener('click', ev => {
+        ev.stopPropagation();
+        onlineLoading = false;
+        renderOnlineChapter(0);
+      });
+      updateProgressUI();
+      applySettings();
+    } finally {
+      onlineLoading = false;
+    }
+  }
+
   function updateProgressUI() {
     const pct = book ? Math.round(((chapter + 1) / book.chapterCount) * 100) : 0;
     $('#reader-progress').textContent = pct + '%';
@@ -117,13 +160,22 @@
   }
 
   /* ---------- 打开/关闭阅读器 ---------- */
-  function open(bookId, chIndex) {
-    book = getBook(bookId);
+  /* open(bookId, chIndex, options)
+   * options: { book: <在线book对象>, returnPage: 'search' } */
+  function open(bookId, chIndex, options) {
+    const opt = options || {};
+    if (opt.book) {
+      book = opt.book;              // 在线书：直接传入完整 book 对象
+    } else {
+      book = getBook(bookId);       // 内置书：按 id 查找
+    }
     if (!book) return;
+    returnPage = opt.returnPage || (book.online ? 'search' : 'detail');
     chapter = typeof chIndex === 'number' ? chIndex : 0;
     settings = Store.getSettings();
-    const p = Store.getProgress(bookId);
+    const p = Store.getProgress(book.id);
     readStartAt = Date.now();
+    onlineLoading = false;
     window.App.go('reader');
     renderChapter(p.chapter === chapter ? p.scroll : 0);
   }
@@ -134,7 +186,8 @@
     // 保存滚动位置
     if (book) Store.setProgress(book.id, chapter, $('#reader-content').scrollTop);
     hideAllPanels();
-    window.App.go('detail');
+    window.App.go(returnPage);
+    if (returnPage === 'search' && window.SearchPage) window.SearchPage.refresh();
   }
 
   /* ---------- 工具栏显隐 ---------- */
@@ -170,9 +223,9 @@
     const p = Store.getProgress(book.id);
     let items = '';
     for (let i = 0; i < book.chapterCount; i++) {
-      const ch = getChapter(book, i);
+      const title = book.online ? book.chapters[i].title : getChapter(book, i).title;
       items += `<div class="catalog-item ${i === chapter ? 'active' : ''}" data-ch="${i}">
-        <span>${ch.title}</span>${i <= p.chapter ? '<i class="read-dot"></i>' : ''}
+        <span>${title}</span>${i <= p.chapter ? '<i class="read-dot"></i>' : ''}
       </div>`;
     }
     $('#catalog-list').innerHTML = items;
@@ -326,6 +379,12 @@
       }
       .catalog-item.active { color: #c1453a; font-weight: 600; }
       .read-dot { width: 7px; height: 7px; border-radius: 50%; background: #c1453a; opacity: .5; }
+      .loading-spinner {
+        width: 32px; height: 32px; margin: 0 auto;
+        border: 3px solid currentColor; border-right-color: transparent;
+        border-radius: 50%; animation: ws-spin .8s linear infinite; opacity: .5;
+      }
+      @keyframes ws-spin { to { transform: rotate(360deg); } }
     `;
     const style = document.createElement('style');
     style.textContent = css;

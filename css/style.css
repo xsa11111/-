@@ -358,3 +358,166 @@ svg { width: 24px; height: 24px; fill: currentColor; display: block; }
 @media (min-width: 500px) {
   body { padding: 0; }
 }
+
+/* =========================================================
+ *  搜书页（全网导航 + 公版书在线阅读）
+ * ========================================================= */
+.discover-header {
+  padding: calc(var(--safe-top) + 18px) 20px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.discover-title h1 { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+.discover-title p { font-size: 12px; color: var(--text-3); margin-top: 3px; }
+.discover-body { padding: 0 0 calc(var(--tabbar-h) + 20px); }
+
+.discover-searchbar {
+  display: flex; align-items: center; gap: 8px;
+  margin: 16px 16px 10px; padding: 0 14px;
+  height: 46px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow);
+}
+.discover-searchbar svg { width: 20px; height: 20px; color: var(--text-3); flex-shrink: 0; }
+.discover-searchbar input {
+  flex: 1; border: none; background: none; outline: none; font-size: 14px; color: var(--text);
+  min-width: 0;
+}
+.discover-searchbar .clear-input { font-size: 18px; }
+.discover-search-btn {
+  display: block; width: calc(100% - 32px); margin: 0 16px 18px;
+  padding: 12px; background: var(--primary); color: #fff; border-radius: 12px;
+  font-size: 15px; font-weight: 600;
+}
+.discover-search-btn:active { opacity: .85; }
+
+.discover-tip {
+  margin: 0 16px 20px; padding: 14px 16px; background: var(--primary-light);
+  border-radius: var(--radius); font-size: 13px; line-height: 1.6;
+}
+.discover-tip strong { color: var(--primary); font-size: 14px; }
+.discover-tip p { color: var(--text-2); margin-top: 6px; }
+
+.discover-section { margin-bottom: 26px; }
+.discover-sec-title { font-size: 16px; font-weight: 700; padding: 0 18px; }
+.discover-sec-sub { font-size: 12px; color: var(--text-3); padding: 4px 18px 12px; }
+.nav-count { font-size: 11px; font-weight: 400; color: var(--text-3); }
+
+.classic-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  padding: 0 16px;
+}
+.classic-card { cursor: pointer; }
+.classic-cover {
+  height: 92px; border-radius: 10px; display: grid; place-items: center;
+  color: #fff; font-size: 34px; font-family: "STKaiti", "KaiTi", serif;
+  box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.classic-cover::after {
+  content: ''; position: absolute; inset: 6px; border: 1px solid rgba(255,255,255,.3);
+  border-radius: 6px;
+}
+.classic-name { font-size: 12px; font-weight: 600; margin-top: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.classic-author { font-size: 10px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.classic-sub { font-size: 9px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.nav-tabs {
+  display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 12px;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0; padding: 7px 13px; font-size: 12px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+}
+.nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.nav-sites { padding: 0 16px; }
+.nav-site {
+  display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  margin-bottom: 8px; cursor: pointer;
+}
+.nav-site:active { background: var(--bg); }
+.nav-site-icon {
+  width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+  background: var(--primary-light); color: var(--primary);
+  display: grid; place-items: center; font-size: 15px; font-weight: 700;
+}
+.nav-site-info { flex: 1; min-width: 0; }
+.nav-site-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-site-desc { font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.nav-site-arrow { width: 16px; height: 16px; color: var(--text-3); flex-shrink: 0; }
+
+/* 搜索结果 */
+.discover-loading { text-align: center; padding: 50px 20px; color: var(--text-3); font-size: 13px; }
+.discover-loading .loading-spinner { margin-bottom: 14px; }
+@keyframes ws-spin { to { transform: rotate(360deg); } }
+.loading-spinner {
+  width: 30px; height: 30px; margin: 0 auto; border: 3px solid var(--primary-light);
+  border-top-color: var(--primary); border-radius: 50%;
+  animation: ws-spin .8s linear infinite;
+}
+.result-heading { font-size: 12px; color: var(--text-3); padding: 4px 18px 12px; }
+.result-item {
+  display: flex; gap: 12px; padding: 12px 16px; cursor: pointer;
+  border-bottom: 1px solid var(--border); background: var(--surface);
+}
+.result-item:active { background: var(--bg); }
+.result-cover {
+  width: 62px; height: 84px; border-radius: 6px; flex-shrink: 0;
+  display: grid; place-items: center; color: #fff; font-size: 28px;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+.result-info { flex: 1; min-width: 0; }
+.result-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result-meta { font-size: 12px; color: var(--text-2); margin-top: 4px; }
+.result-desc { font-size: 11px; color: var(--text-3); margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.result-tag {
+  display: inline-block; font-size: 10px; color: var(--text-3);
+  border: 1px solid var(--border); border-radius: 10px; padding: 2px 8px; margin-top: 7px;
+}
+.result-tag.online { color: var(--primary); border-color: var(--primary); }
+
+/* 在线书详情 */
+.detail-header {
+  display: flex; align-items: center; gap: 8px; padding: calc(var(--safe-top) + 10px) 12px 10px;
+  background: var(--surface); border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 600;
+}
+.header-action { margin-left: auto; font-size: 13px; color: var(--primary); padding: 6px 10px; }
+.webdetail-hero {
+  display: flex; gap: 18px; padding: 24px 20px 20px; color: #fff;
+}
+.webdetail-cover {
+  width: 92px; height: 124px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4);
+  display: grid; place-items: center; font-size: 46px;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+.webdetail-info { padding-top: 8px; min-width: 0; }
+.webdetail-info h2 { font-size: 22px; margin-bottom: 10px; }
+.webdetail-author { font-size: 14px; opacity: .85; }
+.webdetail-badge {
+  display: inline-block; margin-top: 14px; font-size: 11px;
+  border: 1px solid rgba(255,255,255,.5); border-radius: 12px; padding: 3px 10px;
+}
+.webdetail-stats {
+  display: flex; background: var(--surface); padding: 16px 0; margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.webdetail-stats div { flex: 1; text-align: center; }
+.webdetail-stats strong { display: block; font-size: 16px; }
+.webdetail-stats span { font-size: 11px; color: var(--text-3); }
+.webdetail-desc { padding: 4px 20px 16px; font-size: 13px; color: var(--text-2); line-height: 1.7; }
+.webdetail-actions { display: flex; gap: 10px; padding: 4px 20px 20px; }
+.primary-btn { flex: 1; padding: 13px; background: var(--primary); color: #fff; border-radius: 10px; font-size: 15px; font-weight: 600; }
+.secondary-btn { padding: 13px 18px; border: 1px solid var(--primary); color: var(--primary); border-radius: 10px; font-size: 14px; }
+.webdetail-catalog { padding: 0 20px 30px; }
+.webdetail-catalog h3 { font-size: 16px; padding: 10px 0 12px; }
+.webdetail-catalog h3 span { font-size: 12px; color: var(--text-3); font-weight: 400; }
+.web-chapter {
+  padding: 13px 4px; font-size: 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.web-chapter:active { color: var(--primary); }
+.web-catalog-more { padding: 16px 4px; font-size: 12px; color: var(--text-3); text-align: center; }
+
+/* 5 个 Tab 时缩小间距 */
+.tabbar .tab { flex: 1; }

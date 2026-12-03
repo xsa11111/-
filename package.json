@@ -1,0 +1,25 @@
+{
+  "name": "novel-app",
+  "version": "1.0.0",
+  "description": "一款零依赖、免费、可安装的在线小说阅读 Web App（PWA）。书库资源丰富，支持在线阅读、字体调节、多种护眼主题，数据全部存储在本地，保护隐私。",
+  "main": "sw.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xsa11111/-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/xsa11111/-/issues"
+  },
+  "homepage": "https://github.com/xsa11111/-#readme",
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4"
+  }
+}
